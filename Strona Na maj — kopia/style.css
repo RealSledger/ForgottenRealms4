@@ -1,0 +1,954 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    user-select: none;
+    display: flex;
+    align-items: center;
+}
+
+/* Styl dla drugiego słowa (Realms) */
+.logo span {
+    color: #ff4d4d;
+    background: rgba(255, 77, 77, 0.1);
+    padding: 2px 8px;
+    margin-left: 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    transition: 0.3s;
+}
+
+/* Efekt po najechaniu na całe logo */
+.logo:hover {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.logo:hover span {
+    background: #ff4d4d;
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.6);
+}
+
+/* STYL CAŁEJ LISTY */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 40px; /* Większe odstępy między linkami */
+    margin: 0;
+    padding: 0;
+}
+
+/* STYL POJEDYNCZEGO LINKU */
+.nav-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Oswald', sans-serif; /* Bardziej surowa, "miejska" czcionka */
+    font-weight: 400;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px; /* Rozstrzelenie liter dla czytelności */
+    transition: all 0.3s ease;
+    position: relative; /* Potrzebne do animacji kreski pod spodem */
+}
+
+/* EFEKT NAJECHANIA (HOVER) */
+.nav-links a:hover {
+    color: #ff4d4d; /* Zmiana koloru na czerwony */
+    text-shadow: 0 0 10px rgba(255, 77, 77, 0.6); /* Delikatna poświata */
+}
+
+/* DODATKOWY EFEKT: Animowana kreska pod napisem */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #ff4d4d;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%; /* Kreska rozwija się po najechaniu */
+}
+
+/* STYL DLA AKTYWNEJ STRONY (opcjonalnie) */
+.nav-links a.active {
+    color: #ff4d4d;
+    border-bottom: 2px solid #ff4d4d;
+}
+.tytul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+}
+
+/* --- GŁÓWNY KONTENER ZASAD --- */
+.zasady1 {
+    display: grid;
+    /* Automatyczne dwie kolumny na dużych ekranach, jedna na małych */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); 
+    gap: 30px;
+    padding: 100px 10%; /* Większy padding góra/dół i boki */
+    max-width: 1600px;
+    margin: 0 auto;
+    background: radial-gradient(circle at center, #1a1a1a, #0d0d0d);
+    font-family: 'Roboto Mono', monospace;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- DEKORACJE PO BOKACH (WYPEŁNIACZE) --- */
+.zasady1::before, .zasady1::after {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    color: rgba(255, 77, 77, 0.05); /* Bardzo dyskretny napis w tle */
+    font-size: 5rem;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    white-space: nowrap;
+    z-index: 0;
+    pointer-events: none;
+    letter-spacing: 15px;
+}
+
+.zasady1::before { content: "RESTRICTED AREA"; left: -150px; }
+.zasady1::after { content: "URBEX PROTOCOL"; right: -150px; }
+
+/* --- UNIFIKACJA KART (Zamiast pisać card1, card2 itd.) --- */
+/* Ten selektor łapie każdą klasę zaczynającą się od rules-card */
+[class^="rules-card"] {
+    background: linear-gradient(145deg, #1f1f1f, #2a2a2a);
+    padding: 30px;
+    border-radius: 12px;
+    border-left: 4px solid #ff4d4d;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    z-index: 1;
+}
+
+[class^="rules-card"]::after {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 15px;
+    height: 15px;
+    border-right: 2px solid rgba(255, 77, 77, 0.3);
+    border-bottom: 2px solid rgba(255, 77, 77, 0.3);
+}
+
+[class^="rules-card"] h2 {
+    color: #ff4d4d;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+[class^="rules-card"] p {
+    line-height: 1.6;
+    opacity: 0.8;
+    font-size: 0.95rem;
+}
+
+/* --- EFEKT HOVER --- */
+[class^="rules-card"]:hover {
+    transform: translateY(-10px) scale(1.03); /* Teraz unosi się do góry zamiast w bok */
+    background: #333;
+    box-shadow: 0 15px 35px rgba(255, 77, 77, 0.2);
+    border-left-width: 8px; /* Pogrubienie linii przy najechaniu */
+}
+
+/* --- DOPASOWANIE DO MOBILE --- */
+@media (max-width: 768px) {
+    .zasady1 {
+        grid-template-columns: 1fr; /* Na telefonie wraca do jednej kolumny */
+        padding: 60px 20px;
+    }
+    .zasady1::before, .zasady1::after {
+        display: none; /* Chowamy dekoracje na małych ekranach */
+    }
+}
+.hero {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+}
+
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Oswald', sans-serif;
+}
+
+.hero-text h1 {
+    font-size: 3rem;
+}
+
+.hero-text p {
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+.marquee {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #0d0d0d;
+    color: white;
+    padding: 10px 0;
+}
+
+.marquee p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 12s linear infinite;
+     font-family: 'Oswald', sans-serif;
+    
+}
+
+@keyframes scrollText {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+
+/*SEKCJA RAPORTY*/
+
+
+/* Główny kontener strony raportów */
+.raporty-page {
+    background-color: #0d0d0d;
+    color: white;
+    font-family: 'Roboto Mono', monospace;
+    min-height: 100vh;
+    padding-bottom: 80px;
+    position: relative;
+    overflow-x: hidden; /* Ważne: napisy boczne nie wyjdą poza ekran */
+}
+
+/* 1. NAGŁÓWEK (Wyśrodkowany) */
+.header-container {
+    text-align: center;
+    padding: 100px 20px 50px;
+    position: relative;
+    z-index: 2;
+}
+
+.header-container h1 {
+    color: #ff4d4d;
+    font-family: 'Oswald', sans-serif;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 0;
+}
+
+.header-container p {
+    color: #888;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+/* 2. WRAPPER DLA KART I NAPISÓW */
+.reports-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative; /* Baza dla napisów bocznych */
+}
+
+/* 3. NAPISY DEKORACYJNE PO BOKACH */
+.side-text {
+    position: absolute;
+    top: 200px; /* Startują trochę niżej niż nagłówek */
+    font-size: 6rem;
+    font-weight: 900;
+    color: rgba(255, 77, 77, 0.03); /* Bardzo subtelne, by nie biły po oczach */
+    white-space: nowrap;
+    text-transform: uppercase;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.side-text.left {
+    left: -150px;
+    transform: rotate(-90deg) translateX(-100%);
+    transform-origin: left top;
+}
+
+.side-text.right {
+    right: -150px;
+    transform: rotate(90deg) translateX(100%);
+    transform-origin: right top;
+}
+
+/* 4. SIATKA KART (GRID) */
+.reports-grid {
+    display: grid;
+    /* Trzy kolumny na dużym ekranie, dwie na średnim, jedna na małym */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 1; /* Karty są nad napisami bocznymi */
+}
+
+/* 5. STYL POJEDYNCZEJ KARTY */
+.report-card {
+    background: #161616;
+    border: 1px solid #252525;
+    border-radius: 4px;
+    padding: 30px;
+    position: relative;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.report-card:hover {
+    border-color: #ff4d4d;
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Mały czerwony narożnik w karcie */
+.card-corner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-top: 2px solid #ff4d4d;
+    border-left: 2px solid #ff4d4d;
+}
+
+.report-card h2 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin: 15px 0 5px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.report-card .status {
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.report-card .desc {
+    color: #bbb;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+/* PRZYCISKI / ODZNAKI RYZYKA */
+.risk-badge {
+    padding: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-align: center;
+    border-radius: 2px;
+    letter-spacing: 1px;
+}
+
+.risk-badge.high { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; border: 1px solid #ff4d4d; }
+.risk-badge.medium { background: rgba(255, 165, 0, 0.1); color: #ffa500; border: 1px solid #ffa500; }
+.risk-badge.low { background: rgba(77, 255, 77, 0.1); color: #4dff4d; border: 1px solid #4dff4d; }
+
+/* 6. RESPONSYWNOŚĆ */
+@media (max-width: 1200px) {
+    .side-text { display: none; } /* Chowamy wielkie napisy na mniejszych ekranach */
+    .reports-wrapper { padding: 0 20px; }
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #070707;
+    color: #e6e6e6;
+}
+
+/* ===== NAVBAR ===== */
+.nawbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #121212;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+}
+
+.logo span {
+    color: #ff4d4d;
+}
+
+.naw {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.naw a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.naw a:hover {
+    color: #ff4d4d;
+}
+
+
+
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    padding: 40px;
+    opacity: 0.5;
+}
+
+/* ===== RESPONSYWNOŚĆ ===== */
+@media (max-width: 900px) {
+    .report-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nawbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .naw {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+/* Responsywna Nawigacja */
+@media (max-width: 768px) {
+    .nawbar {
+        flex-direction: column; /* Logo nad menu */
+        padding: 15px;
+    }
+
+    .naw {
+        margin-top: 15px;
+        gap: 10px;
+        flex-wrap: wrap; /* Linki przejdą do nowej linii, jeśli się nie zmieszczą */
+        justify-content: center;
+        width: 100%;
+    }
+
+    .naw a {
+        font-size: 0.9rem;
+        padding: 5px 10px;
+    }
+}
+
+/* 1. OBNIŻENIE NAGŁÓWKA I GALERII */
+.reports-header {
+    margin-bottom: 50px; /* Większy odstęp od menu */
+    padding-top: 40px;
+}
+
+/* 2. WYŚRODKOWANIE ZDJĘĆ */
+.gallery-scroll-container {
+    display: flex;
+    justify-content: center; /* To wyśrodkuje zdjęcia, jeśli jest ich mało */
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 20px;
+    padding: 40px 5%; /* Dodatkowe miejsce góra/dół */
+    background: #050505;
+}
+
+/* 3. EFEKT TEKSTU NA HOVER */
+.gallery-item {
+    flex: 0 0 220px;
+    height: 150px;
+    position: relative; /* Potrzebne, żeby tekst był wewnątrz zdjęcia */
+    border: 1px solid #333;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-desc {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(49, 34, 34, 0.8); /* Czerwone przezroczyste tło */
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    opacity: 0; /* Domyślnie niewidoczne */
+    transition: 0.4s ease;
+    text-align: center;
+    padding: 10px;
+}
+
+.gallery-item:hover .gallery-desc {
+    opacity: 1; /* Pojawia się po najechaniu */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* --- STATYSTYKI --- */
+.urbex-stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 60px 5%;
+    background: #000;
+}
+
+.stat-card {
+    text-align: center;
+    color: #fff;
+    margin: 20px;
+}
+
+.stat-card i {
+    font-size: 2rem;
+    color: #ff4d4d;
+    margin-bottom: 10px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+}
+
+/* --- BANER --- */
+.join-banner {
+    padding: 80px 20px;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url('img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    border-top: 2px solid #ff4d4d;
+}
+
+.btn-main {
+    display: inline-block;
+    background: #ff4d4d;
+    color: #fff;
+    padding: 12px 30px;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* --- BANER DOŁĄCZ DO NAS --- */
+.join-banner {
+    padding: 100px 5%;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('img/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    margin: 50px 0;
+}
+
+.btn-main {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 40px;
+    background: var(--accent);
+    color: white;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.btn-main:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-5px);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: grayscale(0%);
+}
+
+
+/* Hero Responsywność */
+.hero-text h1 {
+    /* clamp(minimum, preferowana_wartość, maksimum) */
+    font-size: clamp(1.8rem, 8vw, 4.5rem); 
+    padding: 0 20px;
+}
+
+.hero-text p {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+}
+
+/* Raporty i Galeria - Magiczny Grid */
+.report-grid, .gallery-grid {
+    display: grid;
+    /* Tworzy kolumny o szerokości min 300px, a jeśli braknie miejsca - przerzuca do dołu */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 20px;
+    padding: 20px;
+}
+
+@media (max-width: 480px) {
+    .report-card, .gallery-item {
+        margin: 0 10px; /* Większe odstępy na bardzo małych ekranach */
+    }
+}
+
+/* Zasady Responsywność */
+[class^="rules-card"] {
+    width: 95%; /* Na mobile prawie cała szerokość */
+    max-width: 800px; /* Na desktopie blokada szerokości dla czytelności */
+    margin: 10px auto;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    [class^="rules-card"] h2 {
+        font-size: 1.2rem;
+    }
+    .zasady1 {
+        padding: 40px 10px;
+    }
+}
+
+/* STYL PRZYCISKU NA ŚRODKU */
+.btn-hero {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 35px;
+    background-color: #ff4d4d;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid #ff4d4d;
+    transition: all 0.3s ease;
+    border-radius: 2px; /* Ostre, surowe krawędzie */
+}
+
+.btn-hero:hover {
+    background-color: transparent;
+    color: #ff4d4d;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+}
+
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+/* ================================================= */
+/*           REKRUTACJA - KOMPLETNY STYL             */
+/* ================================================= */
+
+/* 1. GŁÓWNA SEKCJA I TŁO */
+.join-section {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: 'Roboto Mono', monospace;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    padding-top: 100px; /* Miejsce na fixed nawigację */
+    padding-bottom: 80px;
+}
+
+.join-header {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.join-header h1 {
+    font-family: 'Oswald', sans-serif;
+    color: #ff4d4d;
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    letter-spacing: 5px;
+    margin: 0;
+}
+
+.join-header p {
+    color: #888;
+    margin-top: 10px;
+}
+
+/* 2. UKŁAD (WRAPPER DLA KOLUMN) */
+.join-content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 60px;
+    padding: 0 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.join-info-panel, .join-form-panel {
+    flex: 1;
+    min-width: 320px; /* Przełamie się do jednej kolumny na komórkach */
+}
+
+/* 3. LEWA KOLUMNA (INFO) */
+.join-info-panel h2 {
+    font-family: 'Oswald', sans-serif;
+    color: #ff4d4d;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.join-rules {
+    list-style: none;
+    padding: 0;
+    margin: 30px 0;
+}
+
+.join-rules li {
+    padding: 15px;
+    border-left: 3px solid #ff4d4d;
+    background: rgba(255, 77, 77, 0.05);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #eee;
+}
+
+.join-rules span { color: #ff4d4d; font-weight: bold; margin-right: 5px; }
+
+.recruitment-status {
+    margin-top: 40px;
+    font-weight: bold;
+    color: #4dff4d;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    background: #4dff4d;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #4dff4d;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* 4. PRAWA KOLUMNA (FORMULARZ) */
+.join-form-panel {
+    background: #141414;
+    padding: 40px;
+    border: 1px solid #222;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.input-box { margin-bottom: 25px; }
+
+.input-box label {
+    display: block;
+    color: #ff4d4d;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.input-box input, .input-box select, .input-box textarea {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    border: 1px solid #333;
+    color: #fff;
+    font-family: inherit;
+    border-radius: 2px;
+}
+
+.input-box input:focus, .input-box textarea:focus {
+    border-color: #ff4d4d;
+    outline: none;
+}
+
+/* 5. FIX CHECKBOXÓW (KLUCZOWY!) */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.check-item {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+
+.check-item input[type="checkbox"] {
+    width: 20px !important;
+    height: 20px !important;
+    margin: 0 12px 0 0 !important; /* Odstęp od tekstu */
+    cursor: pointer;
+    accent-color: #ff4d4d;
+}
+
+.check-item span {
+    color: #ccc;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* 6. PRZYCISK */
+.join-btn {
+    width: 100%;
+    padding: 18px;
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    font-family: 'Oswald', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.join-btn:hover {
+    background: #cc0000;
+    box-shadow: 0 0 20px rgba(255, 77, 77, 0.4);
+    transform: translateY(-2px);
+}
+
+/* 7. NAPISY W TLE */
+.bg-text-left, .bg-text-right {
+    position: absolute;
+    top: 50%;
+    font-size: 8rem;
+    font-weight: 900;
+    color: rgba(255, 77, 77, 0.02);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bg-text-left { left: -100px; transform: translateY(-50%) rotate(-90deg); }
+.bg-text-right { right: -100px; transform: translateY(-50%) rotate(90deg); }
+
+/* RESPONSYWNOŚĆ */
+@media (max-width: 900px) {
+    .bg-text-left, .bg-text-right { display: none; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .join-header h1 { font-size: 2.5rem; }
+}

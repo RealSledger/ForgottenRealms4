@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekrutacja - Forgotten Realms</title>
+    <!-- Czcionki -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header class="nawbar">
+    <div class="logo">
+        FORGOTTEN<span>REALMS</span>
+    </div>
+      <nav class="nawbar">
+    <ul class="nav-links">
+        <li><a href="index.html">Strona Główna</a></li>
+        <li><a href="zasady.html">Zasady</a></li>
+        <li><a href="raporty.html">Raporty</a></li>
+        <li><a href="galeria.html">Galeria</a></li>
+        <li><a href="dolacz.html">Dołącz do Nas</a></li>
+    </ul>
+</nav>
+    </header>
+
+    <main class="join-section">
+        
+        <!-- NAGŁÓWEK STRONY -->
+        <header class="join-header">
+            <h1>REKRUTACJA</h1>
+            <p>Zarejestruj się i dołącz do naszej ekipy!</p>
+        </header>
+
+        <div class="join-content-wrapper">
+            
+            <!-- LEWA KOLUMNA: INFO -->
+            <aside class="join-info-panel">
+                <div class="info-content">
+                    <h2>EKSPEDYCJA CZEKA</h2>
+                    <p>Forgotten Realms szuka osób, dla których urbex to pasja i szacunek do historii. Jeśli nie boisz się mroku i rdzy, wypełnij poniższy raport.</p>
+                    
+                    <ul class="join-rules">
+                        <li><span>[01]</span> Bezpieczeństwo jest absolutnym priorytetem</li>
+                        <li><span>[02]</span> Wymagany własny sprzęt ochronny</li>
+                        <li><span>[03]</span> Pełna dyskrecja co do lokalizacji</li>
+                        <li><span>[04]</span> Gotowość na trudne warunki terenowe</li>
+                    </ul>
+
+                    <div class="recruitment-status">
+                        <span class="status-dot"></span> STATUS: REKRUTACJA OTWARTA
+                    </div>
+                </div>
+            </aside>
+
+            <!-- PRAWA KOLUMNA: FORMULARZ -->
+            <section class="join-form-panel">
+                <form id="recruit-form">
+                    
+                    <div class="input-box">
+                        <label>PSEUDONIM / IMIĘ</label>
+                        <input type="text" placeholder="Twoja ksywka..." required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>E-MAIL</label>
+                        <input type="email" placeholder="kontakt@domena.pl" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>POZIOM DOŚWIADCZENIA</label>
+                        <select>
+                            <option>Początkujący (Szukam ekipy)</option>
+                            <option>Średniozaawansowany</option>
+                            <option>Weteran (Wiele wejść na koncie)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-box">
+                        <label>POSIADANY SPRZĘT</label>
+                        <div class="checkbox-grid">
+                            <label class="check-item">
+                                <input type="checkbox"> 
+                                <span>Mocna latarka</span>
+                            </label>
+                            
+                            <label class="check-item">
+                                <input type="checkbox"> 
+                                <span>Maska P3/Azbest</span>
+                            </label>
+                            
+                            <label class="check-item">
+                                <input type="checkbox"> 
+                                <span>Aparat / Dron</span>
+                            </label>
+                            
+                            <label class="check-item">
+                                <input type="checkbox"> 
+                                <span>Apteczka</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="input-box">
+                        <label>DLACZEGO TY?</label>
+                        <textarea placeholder="Opisz krótko swoje doświadczenie..."></textarea>
+                    </div>
+
+                    <button type="submit" class="join-btn">WYŚLIJ ZGŁOSZENIE</button>
+                    
+                </form>
+            </section>
+        </div>
+
+        <!-- Napisy w tle -->
+        <div class="bg-text-left">JOIN THE VOID</div>
+        <div class="bg-text-right">URBEX SQUAD 2026</div>
+
+    </main>
+
+    <footer class="main-footer">
+        Forgotten Realms © 2026 – Urbex Project
+    </footer>
+
+</body>
+</html>
